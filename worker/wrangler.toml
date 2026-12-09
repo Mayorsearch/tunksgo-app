@@ -1,0 +1,33 @@
+name = "tunksgo-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# IMPORTANT:
+# TunksGo uses its own dedicated Cloudflare account (completely separate from LogsPoll).
+# Do NOT commit a personal account_id or secrets here.
+# Run `npx wrangler login` into the dedicated TunksGo Cloudflare account before Phase 7 deployment.
+
+[vars]
+APP_NAME = "TunksGo"
+DEFAULT_COUNTRY = "GM"
+DEFAULT_CURRENCY = "GMD"
+ACCESS_TOKEN_TTL_SECONDS = "900"
+REFRESH_TOKEN_TTL_DAYS = "30"
+DAILY_WORKER_REQ_ALLOWANCE = "100000"
+DAILY_D1_READ_ALLOWANCE = "5000000"
+DAILY_D1_WRITE_ALLOWANCE = "100000"
+# Web-only PKCE redirects. Android uses native Google Sign-In (ID token, no redirect).
+ALLOWED_REDIRECT_URIS = "http://localhost:8081/oauthredirect,http://localhost:19006/oauthredirect"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tunksgo-db"
+database_id = "70b92321-6c06-434b-a062-32ef9ab985d9"
+migrations_dir = "migrations"
+
+# Private R2 bucket for Driver KYC documents (no public access)
+[[r2_buckets]]
+binding = "KYC_BUCKET"
+bucket_name = "tunksgo-kyc"
+

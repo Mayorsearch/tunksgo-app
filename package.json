@@ -1,0 +1,13 @@
+{
+  "name": "tunksgo-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "dev:mobile": "npm --prefix mobile start",
+    "test:backend": "npm --prefix backend test",
+    "build:admin": "npm --prefix admin run build"
+  }
+}
+
