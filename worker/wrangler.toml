@@ -19,6 +19,7 @@ DAILY_D1_READ_ALLOWANCE = "5000000"
 DAILY_D1_WRITE_ALLOWANCE = "100000"
 # Web-only PKCE redirects. Android uses native Google Sign-In (ID token, no redirect).
 ALLOWED_REDIRECT_URIS = "http://localhost:8081/oauthredirect,http://localhost:19006/oauthredirect"
+CORS_ORIGINS = "https://tunksgo-admin.pages.dev,https://379e43ff.tunksgo-admin.pages.dev,http://localhost:8081,http://localhost:5173"
 
 [[d1_databases]]
 binding = "DB"
